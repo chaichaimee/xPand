@@ -4,63 +4,184 @@
 <meta charset="UTF-8">
 <title>xPand NVDA Add-on</title>
 <style>
-body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
-.container { max-width: 800px; margin: auto; background: #fff; padding: 20px 40px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
-h1, h2, h3 { text-align: center; }
-.nvda-logo { display: block; margin: 0 auto 20px; width: 120px; height: auto; }
-.hotkey { background: #f8f9fa; border-left: 4px solid #3498db; padding: 15px; margin: 15px 0; border-radius: 0 4px 4px 0; }
-.feature-item { margin: 15px 0; padding-left: 10px; }
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
 </style>
 </head>
 <body>
+
 <div class="container">
+
 <div class="section">
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA Logo" class="nvda-logo">
-<h1>xPand</h1>
-<p><strong>Autor:</strong> 'chai chaimee</p>
-<p><strong>URL:</strong> <a href="https://github.com/chaichaimee/xPand">https://github.com/chaichaimee/xPand</a></p>
+    <h1>xPand</h1>
+    <br>
+    <p style="text-align: center;">Escriba un código corto y obtenga el texto completo: expansión de texto instantánea estilo autocorrección para NVDA.</p>
+</div>
 <br>
-<h2>Resumen</h2>
-<p><b>¡Libera el poder de tu escritura con xPand!</b> Inspirado en el autocorrector de Microsoft Word, xPand lleva esa eficiencia a todo tu ecosistema NVDA. Crea códigos ilimitados que se expanden en frases completas al instante, ya sea en editores de texto o navegadores web. <b>¡Si puedes escribirlo, xPand puede expandirlo!</b></p>
+<div class="section">
+    <p style="text-align: center;"><b>autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/xPand</p>
+</div>
 <br>
-<h2>Teclas Rápidas</h2>
+
+<div class="section">
+<h2>Introducción</h2>
+<br>
+<p>xPand es un complemento ligero de expansión de texto (estilo autocorrección) para NVDA. Le permite definir "códigos" cortos que representan palabras, frases o bloques de texto más largos. Cada vez que esté escribiendo en un campo de texto, puede invocar xPand, escribir su código y el texto completo se pegará automáticamente para usted, ahorrándole tener que reescribir las mismas cosas una y otra vez.</p>
+<br>
+<p>Todos sus códigos y sus expansiones se almacenan localmente y se recargan automáticamente cada vez que se inicia NVDA, por lo que sus atajos siempre estarán listos para usar.</p>
+</div>
+<br>
+
+<div class="section">
+<h3>Teclas rápidas</h3>
 <div class="hotkey">
-    <p><strong>CTRL + F3 (Un toque):</strong> Abre instantáneamente el Diálogo de Autocorrección de xPand.</p>
-    <p><strong>CTRL + F3 (Doble toque):</strong> Entra al Centro de Mando (Configuración de xPand).</p>
+<b>Control+F3</b><br>
+Un toque: Abre el cuadro de autocorrección de xPand (solo funciona mientras el foco esté en un campo de edición de texto o un campo editable de navegador web)<br>
+Doble toque: Abre la configuración de xPand (gestione sus códigos)
+</div>
+<div class="note">
+<b>Nota:</b> Si presiona Control+F3 (un toque) mientras el foco está en un lugar que no es un campo de texto reconocido, xPand simplemente anunciará "No se encuentra en un campo editable" en lugar de abrir el cuadro.
+</div>
 </div>
 <br>
-<h2>Modo de Uso</h2>
-<p>Comenzar es facilísimo. Incluimos el código de prueba <b>“hw”</b> para que sientas la magia de inmediato.</p>
-<p><b>Siente la Velocidad:</b><br>
-Presiona <b>CTRL + F3</b>, escribe <b>“hw”</b> y pulsa <b>Enter</b>. ¡Mira cómo desaparece el diálogo y aparece "Hello World" en tu documento! Productividad a la velocidad de la luz.</p>
-<p><b>Domina tu Productividad:</b><br>
-Doble toque en <b>CTRL + F3</b> para abrir los Ajustes:</p>
-<ul>
-    <li class="feature-item"><b>Lista de Códigos:</b> Tu diccionario personal de velocidad. Salta a cualquier código presionando su letra inicial.</li>
-    <li class="feature-item"><b>Control Total:</b> Clic derecho para añadir, editar o borrar entradas con total libertad.</li>
-    <li class="feature-item"><b>Configuración Simple:</b> Escribe tu código y tu frase, dale a "Añadir" y escucha "Add succeeded". ¡Así de fácil!</li>
-</ul>
+
+<div class="section">
+<h2>Características</h2>
+
+<div class="feature-item">
+<h3>1. Expansión instantánea de códigos</h3>
+<br>
+<p>Esta es la característica principal de xPand. Así es exactamente cómo funciona, paso a paso:</p>
+<br>
+<p>1. Presione <b>Control+F3</b> una vez mientras su cursor esté en un campo de texto o en un campo editable de una página web.<br>
+2. Aparecerá un cuadro pequeño solicitando un <b>código</b>.<br>
+3. Escriba el código que haya configurado (por ejemplo, el código predeterminado incorporado "hw") y presione Intro, o haga clic en Aceptar.<br>
+4. xPand busca el código. Si coincide con uno de sus atajos guardados, el cuadro se cierra inmediatamente.<br>
+5. Entre bastidores, xPand copia temporalmente su texto de expansión al portapapeles y, un instante después, lo pega en su documento por usted.<br>
+6. Una vez hecho el pegado, xPand restaura automáticamente lo que hubiera en su portapapeles antes, para que su portapapeles normal de copiar/pegar no se vea alterado.<br>
+7. Si el código que escribió no existe, escuchará "Código no encontrado" y no se pegará nada.</p>
+<br>
+<p><b>Cómo se realiza el pegado en sí</b> depende de dónde se encuentre, por lo que esto funciona de manera confiable en muchos tipos de aplicaciones:</p>
+<br>
+<p>- En el Símbolo del sistema de Windows / ventana de consola, xPand utiliza el propio comando de pegado integrado de la consola (ya que Control+V no funciona allí).<br>
+- En controles de texto Rich Edit (utilizados por muchas aplicaciones de Windows), xPand envía una instrucción de pegado directo al control.<br>
+- En cualquier otro lugar, xPand intenta primero un Control+V normal. Si eso no parece aplicarse, intenta con Mayús+Ins en su lugar. Si ninguno está disponible, recurre a enviar una instrucción de pegado directamente a la ventana. Como último recurso, si ninguno de estos se aplica, intentará enfocar nuevamente el campo e intentar Control+V otra vez una fracción de segundo después.<br>
+- Si todos los métodos fallan, xPand le indicará "No se puede pegar el texto. Intente pegar manualmente (Ctrl+V)".</p>
 </div>
+<br>
+
+<div class="feature-item">
+<h3>2. Detección inteligente de campos</h3>
+<br>
+<p>Antes de abrir el cuadro de autocorrección, xPand comprueba si realmente se encuentra en un lugar donde pueda escribir. Esto evita que el cuadro aparezca inútilmente cuando, por ejemplo, esté explorando una lista o un menú.</p>
+<br>
+<p><b>La detección de editores de texto</b> reconoce controles de edición estándar de Windows, controles Rich Edit, editores basados en Scintilla (como Notepad++) y reconoce específicamente editores comunes como Bloc de notas, WordPad, Microsoft Word, WordPerfect, TextMaker y formularios de Visual Basic, tanto por su tipo de ventana como por el nombre del programa en ejecución (por ejemplo, notepad.exe, winword.exe, LibreOffice Writer o VS Code).</p>
+<br>
+<p><b>La detección de campos de navegadores web</b> confirma primero que se encuentra en un navegador compatible (Chrome, Firefox, Edge, Brave, Opera, Safari, Internet Explorer o el marco de una aplicación de la Tienda Windows), y luego realiza varias comprobaciones para confirmar que el campo específico es realmente editable, incluido su rol y estado de accesibilidad, si está marcado como un elemento editable en contenido, si es un campo de contraseña o si simplemente se comporta como un cuadro de texto, cuadro de búsqueda o área de texto. Este enfoque por capas significa que xPand puede reconocer campos editables incluso en sitios web que no etiquetan las cosas de una manera completamente estándar.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>3. Configuración: gestione sus códigos</h3>
+<br>
+<p>Haga doble toque en <b>Control+F3</b> para abrir la ventana de Configuración de xPand, donde construye y mantiene su lista de códigos. Contiene una lista de dos columnas (Código y Palabra) además de campos de entrada para agregar nuevas entradas.</p>
+<br>
+<p><b>Agregar un código:</b> Escriba un Código y una Palabra/frase, luego haga clic en Agregar. Si el código ya existe, xPand le advertirá y se negará a sobrescribirlo silenciosamente.</p>
+<br>
+<p><b>Editar un código:</b> Seleccione una entrada y haga clic en Editar (o haga doble clic en ella). Su código y texto se cargan en los campos de entrada para que los cambie. Su edición solo se guarda, y la entrada antigua solo se reemplaza, una vez que vuelve a hacer clic en Agregar; simplemente cerrar el diálogo o seleccionar otra cosa después de hacer clic en Editar no eliminará su atajo original.</p>
+<br>
+<p><b>Eliminar un código:</b> Seleccione una entrada y haga clic en Eliminar. Se le pedirá confirmación antes de que se elimine permanentemente.</p>
+<br>
+<p><b>Búsqueda rápida por salto:</b> Mientras el foco esté en la lista de códigos, simplemente comience a escribir letras. xPand saltará y anunciará el primer código que comience con lo que escribió; si nada comienza con eso, buscará cualquier código que simplemente contenga esas letras en cualquier parte. Esto hace que sea rápido encontrar un atajo específico en una lista larga sin usar el ratón.</p>
+<br>
+<p>Haga clic derecho (o use la tecla de menú contextual) en el campo Código, el campo Palabra o la lista misma para Cortar, Copiar, Pegar, Seleccionar todo y las acciones Agregar / Editar / Eliminar.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>4. Almacenamiento y migración automáticos</h3>
+<br>
+<p>Sus códigos se guardan localmente en un archivo JSON en su carpeta de configuración de NVDA, bajo una subcarpeta dedicada "ChaiChaimee", para que persistan entre sesiones de NVDA automáticamente. En el primer uso, si no tiene códigos guardados en absoluto, xPand crea un ejemplo de inicio ("hw" → "Hello World") para que pueda ver cómo funciona.</p>
+<br>
+<p>Si está actualizando desde una versión anterior de xPand que almacenaba los datos de manera diferente, xPand maneja esto automáticamente:<br>
+1. Primero verifica si hay un archivo de atajos en la nueva ubicación y lo carga si lo encuentra.<br>
+2. Si no lo encuentra, busca un archivo JSON de estilo antiguo en su carpeta de configuración principal y lo mueve a la nueva ubicación.<br>
+3. Si tampoco se encuentra eso, busca un formato línea por línea aún más antiguo ("JSONL"), convierte cada entrada al formato simple actual y la guarda en la nueva ubicación. El archivo antiguo se conserva como una copia ".backup" en lugar de ser eliminado, por si acaso.</p>
+<br>
+<p>Todo esto sucede silenciosamente en segundo plano; no debería necesitar hacer nada al actualizar.</p>
+</div>
+
+</div>
+
 <br><br>
 <h2>Apóyame</h2>
-    <p>Si esta herramienta te ha facilitado la vida, considera apoyar la próxima actualización con una pequeña donación.</p>
-
+    <p>Si esta herramienta le ha facilitado la vida, considere impulsar la próxima actualización con una pequeña donación.</p>
 <br>
-
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
     <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Support me">
   </a>
 </p>
 <br>
-
-<p>Tu apoyo significa mucho. Hagamos algo grande juntos.</p>
-
+<p>Su apoyo significa el mundo. Construyamos algo grandioso juntos</p>
 <br>
-
   <div class="footer-note">
-<p>&copy; 2026 Chai Chaimee Complemento NVDA liberado bajo GN</p>
+<p>&copy; 2026 Complemento xPand de NVDA para Chai Chaimee Publicado bajo GNU GPL</p>
 </div>
-</div>
+
+</div> <!-- End container -->
 </body>
 </html>

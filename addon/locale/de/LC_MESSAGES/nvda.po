@@ -1,150 +1,207 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xPand 2026.5.1\n"
+"Project-Id-Version: xPand 2026.9.9\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2025-10-25 00:00+0000\n"
-"PO-Revision-Date: 2026-05-04 07:55+0700\n"
+"POT-Creation-Date: 2026-09-07 17:32+0700\n"
+"PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: DevOn Addon\n"
 
-#: __init__.py:84
-msgid "xPand - AutoCorrect"
-msgstr "xPand - Autokorrektur"
+#: __init__.py:452
+msgid "&Add"
+msgstr "&Hinzufügen"
 
-#: __init__.py:97 __init__.py:263
-msgid "Code:"
-msgstr "Code:"
+#: __init__.py:463
+#: __init__.py:470
+msgid "&Copy"
+msgstr "&Kopieren"
 
-#: __init__.py:105
-msgid "OK"
-msgstr "OK"
+#: __init__.py:453
+msgid "&Edit"
+msgstr "&Bearbeiten"
 
-#: __init__.py:109
-msgid "Cancel"
-msgstr "Abbrechen"
+#: __init__.py:464
+#: __init__.py:471
+msgid "&Paste"
+msgstr "&Einfügen"
 
-#: __init__.py:133
-msgid "Code not found"
-msgstr "Code nicht gefunden"
+#: __init__.py:454
+msgid "&Remove"
+msgstr "&Entfernen"
 
-#: __init__.py:174
-msgid "Cannot copy to clipboard"
-msgstr "Kopieren in die Zwischenablage nicht möglich"
-
-#: __init__.py:208
-msgid "Cannot paste text. Please try manual paste (Ctrl+V)."
-msgstr "Text kann nicht eingefügt werden. Bitte versuchen Sie es manuell (Strg+V)."
-
-#: __init__.py:214
-msgid "Error pasting text"
-msgstr "Fehler beim Einfügen des Textes"
-
-#: __init__.py:225
-msgid "xPand Settings"
-msgstr "xPand-Einstellungen"
-
-#: __init__.py:246
-msgid "Code list:"
-msgstr "Codeliste:"
-
-#: __init__.py:253
-msgid "Code"
-msgstr "Code"
-
-#: __init__.py:254
-msgid "Word"
-msgstr "Wort"
-
-#: __init__.py:269
-msgid "Word:"
-msgstr "Wort:"
-
-#: __init__.py:275
+#: __init__.py:423
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: __init__.py:279
-msgid "Edit"
-msgstr "Bearbeiten"
-
-#: __init__.py:283
-msgid "Remove"
-msgstr "Entfernen"
-
-#: __init__.py:287
-msgid "Close"
-msgstr "Schließen"
-
-#: __init__.py:343
-msgid "{}"
-msgstr "{}"
-
-#: __init__.py:350
-msgid "No code starting with: {}"
-msgstr "Kein Code beginnt mit: {}"
-
-#: __init__.py:353
-msgid "No matching code"
-msgstr "Kein passender Code"
-
-#: __init__.py:368
-msgid "Please enter a code"
-msgstr "Bitte geben Sie einen Code ein"
-
-#: __init__.py:372
-msgid "Please enter a word"
-msgstr "Bitte geben Sie ein Wort ein"
-
-#: __init__.py:376
-msgid "Code already exists"
-msgstr "Code existiert bereits"
-
-#: __init__.py:380
+#: __init__.py:666
 msgid "Add Succeeded"
 msgstr "Erfolgreich hinzugefügt"
 
-#: __init__.py:382
-msgid "Error adding code"
-msgstr "Fehler beim Hinzufügen des Codes"
-
-#: __init__.py:392
-msgid "Edit mode. Modify code and word, then click Edit to save."
-msgstr "Bearbeitungsmodus. Ändern Sie Code und Wort, dann auf Bearbeiten klicken."
-
-#: __init__.py:401
+#: __init__.py:695
 msgid "Are you sure you want to delete the code '{name}'?"
 msgstr "Sind Sie sicher, dass Sie den Code '{name}' löschen möchten?"
 
-#: __init__.py:405
-msgid "Confirm deletion"
-msgstr "Löschen bestätigen"
+#: __init__.py:222
+msgid "Cancel"
+msgstr "Abbrechen"
 
-#: __init__.py:411
+#: __init__.py:276
+msgid "Cannot copy to clipboard"
+msgstr "Kopieren in die Zwischenablage nicht möglich"
+
+#: __init__.py:338
+#: __init__.py:352
+msgid "Cannot paste text. Please try manual paste (Ctrl+V)."
+msgstr "Text kann nicht eingefügt werden. Bitte versuchen Sie es manuell (Strg+V)."
+
+#: __init__.py:435
+msgid "Close"
+msgstr "Schließen"
+
+#: __init__.py:394
+msgid "Code"
+msgstr "Code"
+
+#: __init__.py:641
+#: __init__.py:659
+msgid "Code already exists"
+msgstr "Code existiert bereits"
+
+#: __init__.py:387
+msgid "Code list:"
+msgstr "Codeliste:"
+
+#: __init__.py:259
+msgid "Code not found"
+msgstr "Code nicht gefunden"
+
+#: __init__.py:705
 msgid "Code removed"
 msgstr "Code entfernt"
 
-#: __init__.py:413
-msgid "Error removing code"
-msgstr "Fehler beim Entfernen des Codes"
+#: __init__.py:208
+#: __init__.py:403
+msgid "Code:"
+msgstr "Code:"
+
+#: __init__.py:696
+msgid "Confirm deletion"
+msgstr "Löschen bestätigen"
+
+#: __init__.py:462
+#: __init__.py:469
+msgid "Cu&t"
+msgstr "&Ausschneiden"
 
 #: __init__.py:427
-msgid "Open xPand AutoCorrect"
-msgstr "xPand-Autokorrektur öffnen"
+msgid "Edit"
+msgstr "Bearbeiten"
 
-#: __init__.py:481
+#: __init__.py:652
+msgid "Edit Succeeded"
+msgstr "Bearbeiten erfolgreich"
+
+#: __init__.py:687
+msgid "Edit mode. Modify code and word, then click Add to save changes."
+msgstr "Bearbeitungsmodus. Ändern Sie Code und Wort und klicken Sie auf Hinzufügen, um die Änderungen zu speichern."
+
+#: __init__.py:627
+#: __init__.py:631
+#: __init__.py:641
+#: __init__.py:654
+#: __init__.py:659
+#: __init__.py:668
+#: __init__.py:707
+msgid "Error"
+msgstr "Fehler"
+
+#: __init__.py:668
+msgid "Error adding code"
+msgstr "Fehler beim Hinzufügen des Codes"
+
+#: __init__.py:780
 msgid "Error opening xPand"
 msgstr "Fehler beim Öffnen von xPand"
 
-#: __init__.py:506
+#: __init__.py:811
 msgid "Error opening xPand settings"
 msgstr "Fehler beim Öffnen der xPand-Einstellungen"
 
-#: __init__.py:515
+#: __init__.py:304
+msgid "Error pasting text"
+msgstr "Fehler beim Einfügen des Textes"
+
+#: __init__.py:707
+msgid "Error removing code"
+msgstr "Fehler beim Entfernen des Codes"
+
+#: __init__.py:654
+msgid "Error saving changes"
+msgstr "Fehler beim Speichern der Änderungen"
+
+#: __init__.py:605
+msgid "No code starting with: {prefix}"
+msgstr "Kein Code beginnt mit: {prefix}"
+
+#: __init__.py:607
+msgid "No matching code"
+msgstr "Kein passender Code"
+
+#: __init__.py:745
+msgid "Not in an editable field"
+msgstr "Nicht in einem Eingabefeld"
+
+#: __init__.py:218
+msgid "OK"
+msgstr "OK"
+
+#: __init__.py:723
+msgid "Open xPand AutoCorrect"
+msgstr "xPand-Autokorrektur öffnen"
+
+#: __init__.py:826
 msgid "Open xPand Settings"
 msgstr "xPand-Einstellungen öffnen"
+
+#: __init__.py:627
+msgid "Please enter a code"
+msgstr "Bitte geben Sie einen Code ein"
+
+#: __init__.py:631
+msgid "Please enter a word"
+msgstr "Bitte geben Sie ein Wort ein"
+
+#: __init__.py:431
+msgid "Remove"
+msgstr "Entfernen"
+
+#: __init__.py:466
+#: __init__.py:473
+msgid "Select &All"
+msgstr "Alles &auswählen"
+
+#: __init__.py:395
+msgid "Word"
+msgstr "Wort"
+
+#: __init__.py:412
+msgid "Word:"
+msgstr "Wort:"
+
+#: __init__.py:190
+msgid "xPand - AutoCorrect"
+msgstr "xPand - Autokorrektur"
+
+#: __init__.py:366
+msgid "xPand Settings"
+msgstr "xPand-Einstellungen"
+
+#: __init__.py:584
+#: __init__.py:600
+msgid "{code}: {expansion}"
+msgstr "{code}: {expansion}"

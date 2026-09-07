@@ -65,65 +65,123 @@ b {
 
 <div class="section">
     <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA Logo" class="nvda-logo">
-<h1>xPand</h1>
-
+    <h1>xPand</h1>
+    <br>
+    <p style="text-align: center;">Type a short code, get the full text — instant AutoCorrect-style text expansion for NVDA.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>author:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/xPand</p>
+</div>
 <br>
 
-<p><strong>Author:</strong> 'chai chaimee</p>
-
-<p><strong>URL:</strong> <a href="https://github.com/chaichaimee/xPand">https://github.com/chaichaimee/xPand</a></p>
-
-<br><br>
-
-<h2>Overview</h2>
-
-<p><b>Unlock the ultimate typing experience with xPand!</b> Inspired by the legendary efficiency of Microsoft Word’s AutoCorrect, xPand brings that same power to your entire NVDA environment. Whether you are drafting complex documents, coding, or chatting in a web browser, xPand lets you create a personalized library of unlimited shortcut codes. Turn "brb" into "I will be right back" or "sig" into your professional email signature in a heartbeat. <b>If you can type it, xPand can expand it!</b></p>
-
+<div class="section">
+<h2>Introduction</h2>
+<br>
+<p>xPand is a lightweight text-expansion (AutoCorrect-style) add-on for NVDA. It lets you define short "codes" that stand in for longer words, phrases, or blocks of text. Whenever you're typing in a text field, you can call up xPand, type your code, and the full text is pasted in for you automatically — saving you from retyping the same things over and over.</p>
+<br>
+<p>All of your codes and their expansions are stored locally and reloaded automatically every time NVDA starts, so your shortcuts are always ready to use.</p>
+</div>
 <br>
 
-<h2>Hot Keys</h2>
-
+<div class="section">
+<h3>Hot Keys</h3>
 <div class="hotkey">
-    <p><strong>CTRL + F3 (Single Tap):</strong> Instantly summon the xPand AutoCorrect Dialog.</p>
-    <p><strong>CTRL + F3 (Double Tap):</strong> Access the xPand Command Center (Settings).</p>
+<b>Control+F3</b><br>
+Single Tap : Open the xPand AutoCorrect box (only works while focus is in a text editor field or an editable web browser field)<br>
+Double Tap : Open xPand Settings (manage your codes)
+</div>
+<div class="note">
+<b>Note:</b> If you press Control+F3 (single tap) while focus is somewhere that isn't a recognized text field, xPand will simply announce "Not in an editable field" instead of opening the box.
+</div>
+</div>
+<br>
+
+<div class="section">
+<h2>Features</h2>
+
+<div class="feature-item">
+<h3>1. Instant Code Expansion</h3>
+<br>
+<p>This is the core feature of xPand. Here's exactly how it works, step by step:</p>
+<br>
+<p>1. Press <b>Control+F3</b> once while your cursor is in a text field or an editable web page field.<br>
+2. A small box appears asking for a <b>Code</b>.<br>
+3. Type the code you've set up (for example, the built-in default code "hw") and press Enter, or click OK.<br>
+4. xPand looks up the code. If it matches one of your saved shortcuts, the box closes immediately.<br>
+5. Behind the scenes, xPand temporarily copies your expansion text to the clipboard, and a brief moment later, pastes it into your document for you.<br>
+6. Once the paste is done, xPand automatically restores whatever was on your clipboard before, so your normal copy/paste clipboard isn't disturbed.<br>
+7. If the code you typed doesn't exist, you'll hear "Code not found" and nothing is pasted.</p>
+<br>
+<p><b>How the paste itself happens</b> depends on where you are, so this works reliably across many kinds of applications:</p>
+<br>
+<p>- In the Windows Command Prompt / console window, xPand uses the console's own built-in paste command (since Control+V doesn't work there).<br>
+- In Rich Edit text controls (used by many Windows applications), xPand sends a direct paste instruction to the control.<br>
+- Everywhere else, xPand first tries a normal Control+V. If that doesn't seem to apply, it tries Shift+Insert instead. If neither is available, it falls back to sending a paste instruction directly to the window. As a last resort, if none of these apply, it will try re-focusing the field and attempting Control+V again a fraction of a second later.<br>
+- If every method fails, xPand will tell you "Cannot paste text. Please try manual paste (Ctrl+V)."</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>2. Smart Field Detection</h3>
+<br>
+<p>Before opening the AutoCorrect box, xPand checks whether you're actually somewhere you can type. This prevents the box from popping up uselessly when you're, say, browsing a list or a menu.</p>
+<br>
+<p><b>Text editor detection</b> recognizes standard Windows edit controls, Rich Edit controls, Scintilla-based editors (like Notepad++), and specifically recognizes common editors including Notepad, WordPad, Microsoft Word, WordPerfect, TextMaker, and Visual Basic forms — both by their window type and by the name of the running program (for example notepad.exe, winword.exe, LibreOffice Writer, or VS Code).</p>
+<br>
+<p><b>Web browser field detection</b> first confirms you're in a supported browser (Chrome, Firefox, Edge, Brave, Opera, Safari, Internet Explorer, or a Windows Store app frame), and then runs through several checks to confirm the specific field is actually editable — including its accessibility role and state, whether it's marked as a content-editable element, whether it's a password field, or whether it simply behaves like a text box, search box, or text area. This layered approach means xPand can recognize editable fields even on websites that don't label things in a completely standard way.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>3. Settings — Manage Your Codes</h3>
+<br>
+<p>Double-tap <b>Control+F3</b> to open the xPand Settings window, where you build and maintain your list of codes. It contains a two-column list (Code and Word) plus input fields for adding new entries.</p>
+<br>
+<p><b>Adding a code:</b> Type a Code and a Word/phrase, then click Add. If the code already exists, xPand warns you and refuses to overwrite it silently.</p>
+<br>
+<p><b>Editing a code:</b> Select an entry and click Edit (or double-click it). Its code and text load into the input fields for you to change. Your edit is only saved — and the old entry only replaced — once you click Add again; simply closing the dialog or selecting something else after clicking Edit will not delete your original shortcut.</p>
+<br>
+<p><b>Removing a code:</b> Select an entry and click Remove. You'll be asked to confirm before it's permanently deleted.</p>
+<br>
+<p><b>Quick jump search:</b> While focus is on the code list, just start typing letters. xPand will jump to and announce the first code that starts with what you typed; if nothing starts with it, it looks for any code that simply contains those letters anywhere. This makes it fast to find a specific shortcut in a long list without using the mouse.</p>
+<br>
+<p>Right-click (or use the context menu key) on the Code field, Word field, or the list itself for Cut, Copy, Paste, Select All, and the Add / Edit / Remove actions.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>4. Automatic Storage and Migration</h3>
+<br>
+<p>Your codes are saved locally to a JSON file in your NVDA configuration folder, under a dedicated "ChaiChaimee" subfolder, so they persist between NVDA sessions automatically. On first use, if you have no saved codes at all, xPand creates one starter example ("hw" → "Hello World") so you can see how it works.</p>
+<br>
+<p>If you're upgrading from an older version of xPand that stored data differently, xPand handles this automatically:<br>
+1. It first checks for a shortcuts file in the new location and loads it if found.<br>
+2. If not found, it checks for an older-style JSON file in your main configuration folder and moves it into the new location.<br>
+3. If that isn't found either, it checks for an even older line-by-line ("JSONL") format, converts each entry into the current simple format, and saves it in the new location. The old file is kept as a ".backup" copy rather than being deleted, just in case.</p>
+<br>
+<p>All of this happens silently in the background — you shouldn't need to do anything when updating.</p>
 </div>
 
-<br>
-
-<h2>How to use</h2>
-
-<p>Getting started is effortless. We’ve included a sample code <b>“hw”</b> so you can experience the magic immediately.</p>
-
-<p><b>Experience the Speed:</b><br>
-Imagine you’re working in a browser or text editor. Instead of typing "Hello World" repeatedly, simply tap <b>CTRL + F3</b>, type <b>"hw"</b>, and hit <b>Enter</b>. Watch as the dialog vanishes and your full phrase is instantly pasted right where you need it. It’s productivity at the speed of thought!</p>
-
-<p><b>Customize Your Productivity:</b><br>
-Ready to build your own shorthand empire? Double-tap <b>CTRL + F3</b> to open the xPand Settings. Here, the possibilities are endless:</p>
-
-<ul>
-    <li class="feature-item"><b>The Code List:</b> Your personal dictionary of speed. Navigate quickly by pressing any letter on your keyboard to jump to your saved shortcuts.</li>
-    <li class="feature-item"><b>Dynamic Control:</b> Right-click anywhere in the list to Add, Edit, or Delete entries with ease.</li>
-    <li class="feature-item"><b>Simple Setup:</b> To add a shortcut, just type your short code and the full phrase, then click Add. A clear "Add succeeded" confirmation ensures you're ready to go.</li>
-    <li class="feature-item"><b>Easy Updates:</b> Need to change something? Select the entry, click Edit, make your adjustments, and save. "Edit succeeded" — it’s that simple.</li>
-</ul>
+</div>
 
 <br><br>
 <h2>Support Me</h2>
     <p>If this tool has made your life easier, consider fueling the next update with a small donation.</p>
-
 <br>
-
 <p>
   <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
     <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Support me">
   </a>
 </p>
 <br>
-
-
 <p>Your support means the world. Let's build something great together</p>
-
 <br>
-
   <div class="footer-note">
-<p>&copy; 2026 Chai Chaimee NVDA Add-on Released under GN
+<p>&copy; 2026 Chai Chaimee NVDA Add-on Released under GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>

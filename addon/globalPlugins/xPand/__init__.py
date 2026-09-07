@@ -16,7 +16,6 @@ import threading
 import re
 import shutil
 from scriptHandler import script
-import config
 import textInfos
 import keyboardHandler
 from keyboardHandler import KeyboardInputGesture
@@ -30,7 +29,7 @@ import controlTypes
 addonHandler.initTranslation()
 
 # Old and new configuration paths
-OLD_CONFIG_DIR = config.getUserDefaultConfigPath()
+OLD_CONFIG_DIR = globalVars.appArgs.configPath
 NEW_CONFIG_DIR = os.path.join(OLD_CONFIG_DIR, "ChaiChaimee")
 # Ensure the new directory exists
 os.makedirs(NEW_CONFIG_DIR, exist_ok=True)
@@ -247,86 +246,117 @@ class XPandDialog(wx.Dialog):
 		
 		expansion = self.xpand_data.get(code)
 		if expansion is not None:
-			self.paste_text(str(expansion))
+			# Close the dialog once, right here. The actual clipboard/paste
+			# sequence is handed off to module-level helpers scheduled via
+			# core.callLater, so it no longer touches self and can never
+			# race with this Close() call (previously paste_text() also
+			# called self.Destroy(), which could run before or twice
+			# alongside this Close(), risking a "wrapped C/C++ object has
+			# been deleted" failure).
 			self.Close()
+			_beginPasteSequence(str(expansion))
 		else:
 			ui.message(_("Code not found"))
+
+
+def _beginPasteSequence(text):
+	"""Copy the expansion text to the clipboard and schedule the actual
+	paste action on a short delay via core.callLater. This replaces the
+	previous time.sleep() calls, which blocked the main thread and risked
+	triggering NVDA's watchdog (see NVDABuilderSkill Section 5.1)."""
+	try:
+		clipboard_backup = api.getClipData()
+	except OSError:
+		clipboard_backup = None
 	
-	def paste_text(self, text):
-		try:
-			# Hide dialog first
-			self.Hide()
-			
-			# Backup clipboard
-			try:
-				clipboard_backup = api.getClipData()
-			except OSError:
-				clipboard_backup = None
-			
-			# Copy text to clipboard
-			try:
-				api.copyToClip(text)
-				time.sleep(0.1 if clipboard_backup is None else 0.01)
-				api.processPendingEvents(False)
-			except Exception as e:
-				log.error(f"Error copying to clipboard: {e}")
-				ui.message(_("Cannot copy to clipboard"))
-				self.Destroy()
-				return
-			
-			# Paste using robust method from xBlock
-			focus = api.getFocusObject()
-			
-			# Use alternative pasting methods for different window types
-			try:
-				if hasattr(focus, 'windowClassName') and focus.windowClassName == "ConsoleWindowClass":
-					# Windows console window - Control+V doesn't work here
-					WM_COMMAND = 0x0111
-					watchdog.cancellableSendMessage(focus.windowHandle, WM_COMMAND, 0xfff1, 0)
-				elif hasattr(focus, 'windowClassName') and "Rich" in focus.windowClassName and "Text" in focus.windowClassName:
-					# Rich Text controls - use WM_PASTE message
-					WM_PASTE = 0x0302
-					watchdog.cancellableSendMessage(focus.windowHandle, WM_PASTE, 0, 0)
-				else:
-					# For other windows, try multiple methods
-					try:
-						# First try standard Ctrl+V
-						KeyboardInputGesture.fromName("control+v").send()
-					except Exception:
-						try:
-							# Try Shift+Insert as alternative
-							KeyboardInputGesture.fromName("shift+insert").send()
-						except Exception:
-							# Last resort: use WM_PASTE if we have a window handle
-							if hasattr(focus, 'windowHandle') and focus.windowHandle:
-								WM_PASTE = 0x0302
-								watchdog.cancellableSendMessage(focus.windowHandle, WM_PASTE, 0, 0)
-							else:
-								# If all else fails, focus might be in a non-standard control
-								try:
-									focus.setFocus()
-									time.sleep(0.05)
-									KeyboardInputGesture.fromName("control+v").send()
-								except Exception:
-									log.error("Failed to paste text in non-standard control")
-									ui.message(_("Cannot paste text. Please try manual paste (Ctrl+V)."))
-									self.Destroy()
-									return
-			
-			except Exception as e:
-				log.error(f"Error pasting text: {e}")
-				ui.message(_("Error pasting text"))
-			
-			# Restore clipboard
-			if clipboard_backup is not None:
-				core.callLater(300, lambda: api.copyToClip(clipboard_backup))
-				
-		except Exception as e:
-			log.error(f"Error in paste_text: {e}")
-			ui.message(_("Error pasting text"))
+	try:
+		api.copyToClip(text)
+	except Exception as e:
+		log.error(f"Error copying to clipboard: {e}")
+		ui.message(_("Cannot copy to clipboard"))
+		return
+	
+	delay = 100 if clipboard_backup is None else 10
+	core.callLater(delay, _performPaste, clipboard_backup)
+
+
+def _performPaste(clipboard_backup):
+	try:
+		api.processPendingEvents(False)
+		focus = api.getFocusObject()
 		
-		# Destroy dialog after paste operation
-		self.Destroy()
+		if hasattr(focus, 'windowClassName') and focus.windowClassName == "ConsoleWindowClass":
+			# Windows console window - Control+V doesn't work here
+			WM_COMMAND = 0x0111
+			watchdog.cancellableSendMessage(focus.windowHandle, WM_COMMAND, 0xfff1, 0)
+		elif hasattr(focus, 'windowClassName') and "Rich" in focus.windowClassName and "Text" in focus.windowClassName:
+			# Rich Text controls - use WM_PASTE message
+			WM_PASTE = 0x0302
+			watchdog.cancellableSendMessage(focus.windowHandle, WM_PASTE, 0, 0)
+		else:
+			# For other windows, try multiple methods; this path schedules
+			# its own clipboard restore and returns early so it is never
+			# scheduled twice.
+			_performPasteFallback(focus, clipboard_backup)
+			return
+	except Exception as e:
+		log.error(f"Error pasting text: {e}")
+		ui.message(_("Error pasting text"))
+	
+	_scheduleClipboardRestore(clipboard_backup)
+
+
+def _performPasteFallback(focus, clipboard_backup):
+	# First try standard Ctrl+V
+	try:
+		KeyboardInputGesture.fromName("control+v").send()
+		_scheduleClipboardRestore(clipboard_backup)
+		return
+	except Exception:
+		pass
+	
+	# Try Shift+Insert as alternative
+	try:
+		KeyboardInputGesture.fromName("shift+insert").send()
+		_scheduleClipboardRestore(clipboard_backup)
+		return
+	except Exception:
+		pass
+	
+	# Last resort: use WM_PASTE if we have a window handle
+	if hasattr(focus, 'windowHandle') and focus.windowHandle:
+		WM_PASTE = 0x0302
+		watchdog.cancellableSendMessage(focus.windowHandle, WM_PASTE, 0, 0)
+		_scheduleClipboardRestore(clipboard_backup)
+		return
+	
+	# If all else fails, focus might be in a non-standard control
+	try:
+		focus.setFocus()
+	except Exception:
+		log.error("Failed to paste text in non-standard control")
+		ui.message(_("Cannot paste text. Please try manual paste (Ctrl+V)."))
+		_scheduleClipboardRestore(clipboard_backup)
+		return
+	
+	# Give the newly focused control a moment to accept input before
+	# retrying, without blocking the main thread.
+	core.callLater(50, _retryPasteAfterFocusChange, clipboard_backup)
+
+
+def _retryPasteAfterFocusChange(clipboard_backup):
+	try:
+		KeyboardInputGesture.fromName("control+v").send()
+	except Exception:
+		log.error("Failed to paste text in non-standard control")
+		ui.message(_("Cannot paste text. Please try manual paste (Ctrl+V)."))
+	
+	_scheduleClipboardRestore(clipboard_backup)
+
+
+def _scheduleClipboardRestore(clipboard_backup):
+	if clipboard_backup is not None:
+		core.callLater(300, lambda: api.copyToClip(clipboard_backup))
 
 class XPandSettingsDialog(wx.Dialog):
 	
@@ -341,6 +371,7 @@ class XPandSettingsDialog(wx.Dialog):
 		self.SetSize((700, 500))
 		self.jump_word_prefix = ""
 		self.last_key_time = 0.0
+		self._editing_code = None
 		self.init_ui()
 		self.Centre()
 		
@@ -600,6 +631,29 @@ class XPandSettingsDialog(wx.Dialog):
 			wx.MessageBox(_("Please enter a word"), _("Error"), wx.OK | wx.ICON_ERROR)
 			return
 		
+		if self._editing_code is not None:
+			# Saving changes started by on_edit(). The old entry is only
+			# removed here, once the new value has been confirmed, so
+			# leaving edit mode without clicking Add can never lose the
+			# original shortcut (previously on_edit() removed it up front).
+			editing_code = self._editing_code
+			if code != editing_code and self.xpand_data.get(code) is not None:
+				wx.MessageBox(_("Code already exists"), _("Error"), wx.OK | wx.ICON_ERROR)
+				return
+			
+			if code != editing_code:
+				self.xpand_data.remove(editing_code)
+			
+			if self.xpand_data.add(code, word):
+				self._editing_code = None
+				self.refresh_list()
+				self.code_input.SetValue("")
+				self.word_input.SetValue("")
+				ui.message(_("Edit Succeeded"))
+			else:
+				wx.MessageBox(_("Error saving changes"), _("Error"), wx.OK | wx.ICON_ERROR)
+			return
+		
 		# Store exactly as provided
 		if self.xpand_data.get(code) is not None:
 			wx.MessageBox(_("Code already exists"), _("Error"), wx.OK | wx.ICON_ERROR)
@@ -622,11 +676,15 @@ class XPandSettingsDialog(wx.Dialog):
 			self.code_input.SetValue(code)
 			self.word_input.SetValue(expansion)
 			
-			# Remove old code and prepare for edit
-			self.xpand_data.remove(code)
-			self.refresh_list()
+			# Track which entry is being edited, but do NOT remove it yet.
+			# The previous version called xpand_data.remove(code) here,
+			# which meant closing the dialog or navigating away before
+			# clicking Add permanently deleted the shortcut with no
+			# warning. The removal (if the code changed) now happens only
+			# inside on_add(), once the replacement has been confirmed.
+			self._editing_code = code
 			
-			ui.message(_("Edit mode. Modify code and word, then click Edit to save."))
+			ui.message(_("Edit mode. Modify code and word, then click Add to save changes."))
 	
 	def on_remove(self, event):
 		selection = self.code_list.GetFirstSelected()
@@ -655,6 +713,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self.xpand_data = XPandData()
 		self.last_gesture_time = 0
 		self.gesture_count = 0
+		# Liveness flag checked by process_gesture(), which is scheduled via
+		# core.callLater(); guards against a pending call firing after
+		# terminate() (see NVDABuilderSkill Section 5.14).
+		self._isActive = True
 		log.info("xPand AutoCorrect loaded")
 	
 	@script(
@@ -672,6 +734,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		core.callLater(300, self.process_gesture, current_time)
 	
 	def process_gesture(self, gesture_time):
+		if not self._isActive:
+			return
+		
 		if self.gesture_count == 1:
 			# Single tap - open main dialog if in text editor or web browser
 			if self.is_text_editor() or self.is_web_browser_field():
@@ -701,8 +766,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					try:
 						_xpand_dialog.Close()
 						_xpand_dialog.Destroy()
-					except:
-						pass
+					except Exception as e:
+						log.debugWarning(f"Error closing existing xPand dialog: {e}")
 					_xpand_dialog = None
 				
 				# Create new dialog
@@ -732,8 +797,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					try:
 						_xpand_settings_dialog.Close()
 						_xpand_settings_dialog.Destroy()
-					except:
-						pass
+					except Exception as e:
+						log.debugWarning(f"Error closing existing xPand settings dialog: {e}")
 					_xpand_settings_dialog = None
 				
 				# Create new dialog
@@ -776,7 +841,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				text_info = focus.makeTextInfo(textInfos.POSITION_CARET)
 				if text_info:
 					return True
-			except:
+			except Exception:
+				# Expected for non-text-editable objects; not an error condition.
 				pass
 			
 			# Check window class names for common text editors
@@ -820,7 +886,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				for editor_process in text_editor_processes:
 					if editor_process in process_name:
 						return True
-			except:
+			except Exception:
+				# Expected if processName is unavailable for this object.
 				pass
 			
 			return False
@@ -865,7 +932,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				text_info = focus.makeTextInfo(textInfos.POSITION_CARET)
 				if text_info:
 					return True
-			except:
+			except Exception:
+				# Expected for non-text-editable objects; not an error condition.
 				pass
 			
 			# Look for specific roles that indicate editable fields
@@ -898,7 +966,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					# ROLE_SYSTEM_TEXT = 0x2A
 					if acc_role == 0x2A:
 						return True
-			except:
+			except Exception:
+				# Expected if the IAccessible COM property is unavailable.
 				pass
 			
 			# Check for specific ARIA roles or attributes that indicate editable fields
@@ -942,7 +1011,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					role_name = controlTypes.role._roleLabels.get(focus.role, "")
 					if any(name in role_name.lower() for name in ['edit', 'text', 'search', 'input']):
 						return True
-			except:
+			except Exception:
+				# Expected if these speculative attributes are unavailable.
 				pass
 			
 			return False
@@ -954,21 +1024,25 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def terminate(self):
 		global _xpand_dialog, _xpand_settings_dialog
 		
+		# Stop process_gesture() from acting on any core.callLater call that
+		# was already scheduled and fires after this point.
+		self._isActive = False
+		
 		# Close any open dialogs
 		if _xpand_dialog:
 			try:
 				_xpand_dialog.Close()
 				_xpand_dialog.Destroy()
-			except:
-				pass
+			except Exception as e:
+				log.debugWarning(f"Error closing xPand dialog during terminate: {e}")
 			_xpand_dialog = None
 		
 		if _xpand_settings_dialog:
 			try:
 				_xpand_settings_dialog.Close()
 				_xpand_settings_dialog.Destroy()
-			except:
-				pass
+			except Exception as e:
+				log.debugWarning(f"Error closing xPand settings dialog during terminate: {e}")
 			_xpand_settings_dialog = None
 			
 		log.info("xPand AutoCorrect terminated")
