@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xPand 2026.9.9\n"
+"Project-Id-Version: xPand 2026.12\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-09-07 17:32+0700\n"
+"POT-Creation-Date: 2026-11-26 15:29+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Korean\n"
@@ -10,198 +10,198 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: DevOn Addon\n"
+"X-Generator: ChaiBot Addon\n"
 
-#: __init__.py:452
+#: xpandDialogs.py:182
 msgid "&Add"
 msgstr "추가(&A)"
 
-#: __init__.py:463
-#: __init__.py:470
+#: xpandDialogs.py:193
+#: xpandDialogs.py:200
 msgid "&Copy"
 msgstr "복사(&C)"
 
-#: __init__.py:453
+#: xpandDialogs.py:183
 msgid "&Edit"
 msgstr "편집(&E)"
 
-#: __init__.py:464
-#: __init__.py:471
+#: xpandDialogs.py:194
+#: xpandDialogs.py:201
 msgid "&Paste"
 msgstr "붙여넣기(&P)"
 
-#: __init__.py:454
+#: xpandDialogs.py:184
 msgid "&Remove"
 msgstr "제거(&R)"
 
-#: __init__.py:423
+#: xpandDialogs.py:153
 msgid "Add"
 msgstr "추가"
 
-#: __init__.py:666
+#: xpandDialogs.py:396
 msgid "Add Succeeded"
 msgstr "추가 성공"
 
-#: __init__.py:695
+#: xpandDialogs.py:425
 msgid "Are you sure you want to delete the code '{name}'?"
 msgstr "코드 '{name}' 을(를) 삭제하시겠습니까?"
 
-#: __init__.py:222
+#: xpandDialogs.py:51
 msgid "Cancel"
 msgstr "취소"
 
-#: __init__.py:276
+#: pasteHelpers.py:25
 msgid "Cannot copy to clipboard"
 msgstr "클립보드에 복사할 수 없습니다"
 
-#: __init__.py:338
-#: __init__.py:352
+#: pasteHelpers.py:87
+#: pasteHelpers.py:101
 msgid "Cannot paste text. Please try manual paste (Ctrl+V)."
 msgstr "텍스트를 붙여넣을 수 없습니다. 수동으로 시도하십시오 (Ctrl+V)."
 
-#: __init__.py:435
+#: xpandDialogs.py:165
 msgid "Close"
 msgstr "닫기"
 
-#: __init__.py:394
+#: xpandDialogs.py:124
 msgid "Code"
 msgstr "코드"
 
-#: __init__.py:641
-#: __init__.py:659
+#: xpandDialogs.py:371
+#: xpandDialogs.py:389
 msgid "Code already exists"
 msgstr "코드가 이미 존재합니다"
 
-#: __init__.py:387
+#: xpandDialogs.py:117
 msgid "Code list:"
 msgstr "코드 목록:"
 
-#: __init__.py:259
+#: xpandDialogs.py:88
 msgid "Code not found"
 msgstr "코드를 찾을 수 없습니다"
 
-#: __init__.py:705
+#: xpandDialogs.py:435
 msgid "Code removed"
 msgstr "코드 제거됨"
 
-#: __init__.py:208
-#: __init__.py:403
+#: xpandDialogs.py:37
+#: xpandDialogs.py:133
 msgid "Code:"
 msgstr "코드:"
 
-#: __init__.py:696
+#: xpandDialogs.py:426
 msgid "Confirm deletion"
 msgstr "삭제 확인"
 
-#: __init__.py:462
-#: __init__.py:469
+#: xpandDialogs.py:192
+#: xpandDialogs.py:199
 msgid "Cu&t"
 msgstr "잘라내기(&T)"
 
-#: __init__.py:427
+#: xpandDialogs.py:157
 msgid "Edit"
 msgstr "편집"
 
-#: __init__.py:652
+#: xpandDialogs.py:382
 msgid "Edit Succeeded"
 msgstr "수정 성공"
 
-#: __init__.py:687
+#: xpandDialogs.py:417
 msgid "Edit mode. Modify code and word, then click Add to save changes."
 msgstr "편집 모드. 코드와 단어를 수정한 후 추가를 눌러 변경 사항을 저장하세요."
 
-#: __init__.py:627
-#: __init__.py:631
-#: __init__.py:641
-#: __init__.py:654
-#: __init__.py:659
-#: __init__.py:668
-#: __init__.py:707
+#: xpandDialogs.py:357
+#: xpandDialogs.py:361
+#: xpandDialogs.py:371
+#: xpandDialogs.py:384
+#: xpandDialogs.py:389
+#: xpandDialogs.py:398
+#: xpandDialogs.py:437
 msgid "Error"
 msgstr "오류"
 
-#: __init__.py:668
+#: xpandDialogs.py:398
 msgid "Error adding code"
 msgstr "코드 추가 중 오류 발생"
 
-#: __init__.py:780
+#: xpandCore.py:94
 msgid "Error opening xPand"
 msgstr "xPand 열기 중 오류 발생"
 
-#: __init__.py:811
+#: xpandCore.py:125
 msgid "Error opening xPand settings"
 msgstr "xPand 설정 열기 중 오류 발생"
 
-#: __init__.py:304
+#: pasteHelpers.py:53
 msgid "Error pasting text"
 msgstr "텍스트 붙여넣기 오류"
 
-#: __init__.py:707
+#: xpandDialogs.py:437
 msgid "Error removing code"
 msgstr "코드 제거 중 오류 발생"
 
-#: __init__.py:654
+#: xpandDialogs.py:384
 msgid "Error saving changes"
 msgstr "변경 사항 저장 오류"
 
-#: __init__.py:605
+#: xpandDialogs.py:335
 msgid "No code starting with: {prefix}"
 msgstr "{prefix}(으)로 시작하는 코드가 없습니다."
 
-#: __init__.py:607
+#: xpandDialogs.py:337
 msgid "No matching code"
 msgstr "일치하는 코드가 없습니다"
 
-#: __init__.py:745
+#: xpandCore.py:59
 msgid "Not in an editable field"
 msgstr "편집 가능한 필드가 아님"
 
-#: __init__.py:218
+#: xpandDialogs.py:47
 msgid "OK"
 msgstr "확인"
 
-#: __init__.py:723
+#: xpandCore.py:37
 msgid "Open xPand AutoCorrect"
 msgstr "xPand 자동 고침 열기"
 
-#: __init__.py:826
+#: xpandCore.py:140
 msgid "Open xPand Settings"
 msgstr "xPand 설정 열기"
 
-#: __init__.py:627
+#: xpandDialogs.py:357
 msgid "Please enter a code"
 msgstr "코드를 입력하십시오"
 
-#: __init__.py:631
+#: xpandDialogs.py:361
 msgid "Please enter a word"
 msgstr "단어를 입력하십시오"
 
-#: __init__.py:431
+#: xpandDialogs.py:161
 msgid "Remove"
 msgstr "제거"
 
-#: __init__.py:466
-#: __init__.py:473
+#: xpandDialogs.py:196
+#: xpandDialogs.py:203
 msgid "Select &All"
 msgstr "모두 선(&A)택"
 
-#: __init__.py:395
+#: xpandDialogs.py:125
 msgid "Word"
 msgstr "단어"
 
-#: __init__.py:412
+#: xpandDialogs.py:142
 msgid "Word:"
 msgstr "단어:"
 
-#: __init__.py:190
+#: xpandDialogs.py:19
 msgid "xPand - AutoCorrect"
 msgstr "xPand - 자동 고침"
 
-#: __init__.py:366
+#: xpandDialogs.py:96
 msgid "xPand Settings"
 msgstr "xPand 설정"
 
-#: __init__.py:584
-#: __init__.py:600
+#: xpandDialogs.py:314
+#: xpandDialogs.py:330
 msgid "{code}: {expansion}"
 msgstr "{code}: {expansion}"

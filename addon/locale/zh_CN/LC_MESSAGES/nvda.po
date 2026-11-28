@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: xPand 2026.9.9\n"
+"Project-Id-Version: xPand 2026.12\n"
 "Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
-"POT-Creation-Date: 2026-09-07 17:32+0700\n"
+"POT-Creation-Date: 2026-11-26 15:29+0700\n"
 "PO-Revision-Date: \n"
 "Last-Translator: chaiBot and Malee Yamazaki\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -10,198 +10,198 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: DevOn Addon\n"
+"X-Generator: ChaiBot Addon\n"
 
-#: __init__.py:452
+#: xpandDialogs.py:182
 msgid "&Add"
 msgstr "添加 (&A)"
 
-#: __init__.py:463
-#: __init__.py:470
+#: xpandDialogs.py:193
+#: xpandDialogs.py:200
 msgid "&Copy"
 msgstr "复制(&C)"
 
-#: __init__.py:453
+#: xpandDialogs.py:183
 msgid "&Edit"
 msgstr "编辑 (&E)"
 
-#: __init__.py:464
-#: __init__.py:471
+#: xpandDialogs.py:194
+#: xpandDialogs.py:201
 msgid "&Paste"
 msgstr "粘贴 (&P)"
 
-#: __init__.py:454
+#: xpandDialogs.py:184
 msgid "&Remove"
 msgstr "移除(&R)"
 
-#: __init__.py:423
+#: xpandDialogs.py:153
 msgid "Add"
 msgstr "添加"
 
-#: __init__.py:666
+#: xpandDialogs.py:396
 msgid "Add Succeeded"
 msgstr "添加成功"
 
-#: __init__.py:695
+#: xpandDialogs.py:425
 msgid "Are you sure you want to delete the code '{name}'?"
 msgstr "确定要删除代码“{name}”吗？"
 
-#: __init__.py:222
+#: xpandDialogs.py:51
 msgid "Cancel"
 msgstr "取消"
 
-#: __init__.py:276
+#: pasteHelpers.py:25
 msgid "Cannot copy to clipboard"
 msgstr "无法复制到剪贴板"
 
-#: __init__.py:338
-#: __init__.py:352
+#: pasteHelpers.py:87
+#: pasteHelpers.py:101
 msgid "Cannot paste text. Please try manual paste (Ctrl+V)."
 msgstr "无法粘贴文本。请尝试手动粘贴 (Ctrl+V)。"
 
-#: __init__.py:435
+#: xpandDialogs.py:165
 msgid "Close"
 msgstr "关闭"
 
-#: __init__.py:394
+#: xpandDialogs.py:124
 msgid "Code"
 msgstr "代码"
 
-#: __init__.py:641
-#: __init__.py:659
+#: xpandDialogs.py:371
+#: xpandDialogs.py:389
 msgid "Code already exists"
 msgstr "代码已存在"
 
-#: __init__.py:387
+#: xpandDialogs.py:117
 msgid "Code list:"
 msgstr "代码列表："
 
-#: __init__.py:259
+#: xpandDialogs.py:88
 msgid "Code not found"
 msgstr "未找到代码"
 
-#: __init__.py:705
+#: xpandDialogs.py:435
 msgid "Code removed"
 msgstr "代码已移除"
 
-#: __init__.py:208
-#: __init__.py:403
+#: xpandDialogs.py:37
+#: xpandDialogs.py:133
 msgid "Code:"
 msgstr "代码："
 
-#: __init__.py:696
+#: xpandDialogs.py:426
 msgid "Confirm deletion"
 msgstr "确认删除"
 
-#: __init__.py:462
-#: __init__.py:469
+#: xpandDialogs.py:192
+#: xpandDialogs.py:199
 msgid "Cu&t"
 msgstr "剪切(&T)"
 
-#: __init__.py:427
+#: xpandDialogs.py:157
 msgid "Edit"
 msgstr "编辑"
 
-#: __init__.py:652
+#: xpandDialogs.py:382
 msgid "Edit Succeeded"
 msgstr "编辑成功"
 
-#: __init__.py:687
+#: xpandDialogs.py:417
 msgid "Edit mode. Modify code and word, then click Add to save changes."
 msgstr "编辑模式。修改代码和词条，然后点击“添加”以保存更改。"
 
-#: __init__.py:627
-#: __init__.py:631
-#: __init__.py:641
-#: __init__.py:654
-#: __init__.py:659
-#: __init__.py:668
-#: __init__.py:707
+#: xpandDialogs.py:357
+#: xpandDialogs.py:361
+#: xpandDialogs.py:371
+#: xpandDialogs.py:384
+#: xpandDialogs.py:389
+#: xpandDialogs.py:398
+#: xpandDialogs.py:437
 msgid "Error"
 msgstr "错误"
 
-#: __init__.py:668
+#: xpandDialogs.py:398
 msgid "Error adding code"
 msgstr "添加代码时出错"
 
-#: __init__.py:780
+#: xpandCore.py:94
 msgid "Error opening xPand"
 msgstr "打开 xPand 时出错"
 
-#: __init__.py:811
+#: xpandCore.py:125
 msgid "Error opening xPand settings"
 msgstr "打开 xPand 设置时出错"
 
-#: __init__.py:304
+#: pasteHelpers.py:53
 msgid "Error pasting text"
 msgstr "粘贴文本时出错"
 
-#: __init__.py:707
+#: xpandDialogs.py:437
 msgid "Error removing code"
 msgstr "移除代码时出错"
 
-#: __init__.py:654
+#: xpandDialogs.py:384
 msgid "Error saving changes"
 msgstr "保存更改时出错"
 
-#: __init__.py:605
+#: xpandDialogs.py:335
 msgid "No code starting with: {prefix}"
 msgstr "没有以以下前缀开头的代码：{prefix}"
 
-#: __init__.py:607
+#: xpandDialogs.py:337
 msgid "No matching code"
 msgstr "无匹配代码"
 
-#: __init__.py:745
+#: xpandCore.py:59
 msgid "Not in an editable field"
 msgstr "不在可编辑字段中"
 
-#: __init__.py:218
+#: xpandDialogs.py:47
 msgid "OK"
 msgstr "确定"
 
-#: __init__.py:723
+#: xpandCore.py:37
 msgid "Open xPand AutoCorrect"
 msgstr "打开 xPand 自动纠错"
 
-#: __init__.py:826
+#: xpandCore.py:140
 msgid "Open xPand Settings"
 msgstr "打开 xPand 设置"
 
-#: __init__.py:627
+#: xpandDialogs.py:357
 msgid "Please enter a code"
 msgstr "请输入代码"
 
-#: __init__.py:631
+#: xpandDialogs.py:361
 msgid "Please enter a word"
 msgstr "请输入词语"
 
-#: __init__.py:431
+#: xpandDialogs.py:161
 msgid "Remove"
 msgstr "移除"
 
-#: __init__.py:466
-#: __init__.py:473
+#: xpandDialogs.py:196
+#: xpandDialogs.py:203
 msgid "Select &All"
 msgstr "全选(&A)"
 
-#: __init__.py:395
+#: xpandDialogs.py:125
 msgid "Word"
 msgstr "词语"
 
-#: __init__.py:412
+#: xpandDialogs.py:142
 msgid "Word:"
 msgstr "词语："
 
-#: __init__.py:190
+#: xpandDialogs.py:19
 msgid "xPand - AutoCorrect"
 msgstr "xPand - 自动纠错"
 
-#: __init__.py:366
+#: xpandDialogs.py:96
 msgid "xPand Settings"
 msgstr "xPand 设置"
 
-#: __init__.py:584
-#: __init__.py:600
+#: xpandDialogs.py:314
+#: xpandDialogs.py:330
 msgid "{code}: {expansion}"
 msgstr "{code}: {expansion}"
